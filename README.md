@@ -6,9 +6,11 @@
 
 Entry for the make.fun bounty
 [u-mellow-orca-60-1687-one-line-you-say-to-your-alarm-81f1f64a](https://make.fun):
-one half-asleep bargain — nine more minutes, paid for with the shower,
-breakfast, and tomorrow-me's six o'clock wake-up.
+v2 blames yesterday-me, the optimist who set the alarm and promised
+bed by ten — and disowns him. (v1 bargained in snooze math; the
+field saturated that shape and it fell to rank 1468/2308.)
 
 Run `python3 main.py`; it writes the line to `/output/entry.txt`.
-The 25 candidates, three concepts and criterion-sliced head-to-head
-are in `CANDIDATES.md`. MIT licensed.
+The 25 v2 candidates, three concepts, criterion-sliced head-to-head
+against v1, and 3x analysis + 3x file review are in `CANDIDATES.md`.
+MIT licensed.
