@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One Line You Say to Your Alarm Clock (make.fun entry).
+"""One Line You Say to Your Alarm Clock (make.fun entry, v2).
 
 One line, written to entry.txt and nothing else: no trailing newline,
 no second line, no explainer. Before writing, the program proves the
@@ -7,11 +7,13 @@ line would pass the competition's own gate (UTF-8 text of 1 to 160
 characters, not only whitespace) and dies loudly instead of shipping
 a line that would fail.
 
-The line is a half-asleep bargain in three beats: the demand (nine
-more minutes, the real snooze interval), the trade goods (the shower
-and breakfast he will skip), and the stake pushed onto tomorrow-me,
-who can get up at six and hate them both. The 25 candidates and the
-criterion-sliced head-to-head are in CANDIDATES.md.
+v1 bargained in snooze math and tomorrow-me, the field's saturated
+shapes, and fell to rank 1468/2308. v2 changes angle entirely: it
+blames yesterday-me, the optimist who set the alarm and promised bed
+by ten, and disowns him. Three flat muttered sentences: the refusal,
+the defendant with his concrete lie, the denial. The 25 candidates
+and the criterion-sliced head-to-head against v1 are in
+CANDIDATES.md.
 """
 
 import os
@@ -19,20 +21,22 @@ import sys
 
 MAX_CHARS = 160
 
-# The line in its three beats: demand, trade, tomorrow's stake.
-# Second editing pass (copywriter 5-pass): the first draft ran 126
-# chars with three "and"s and sounded written. Cut "Give me", one
-# "and", and "for it"; the dash after "minutes" is the half-asleep
-# breath, and "can get up" mutters better than "will get up" —
-# tomorrow-me might not, and both of them know it.
-DEMAND = "Nine more minutes"
-TRADE = "I'll skip the shower and breakfast"
-STAKE = "tomorrow-me can get up at six and hate us both."
+# The line in its three beats: refusal, defendant, denial.
+# Second editing pass (copywriter 5-pass): the draft ran 121 chars as
+# one sentence and sounded performed. Cut "was the one who" and
+# "because he was feeling" (-25%); "all optimistic" is the sleepy
+# grammar a half-awake person actually mutters, and splitting into
+# three flat sentences keeps the deadpan the judge rewards. "Not
+# yet." up front holds criterion 1 (spoken to the clock, will not
+# get up) that a pure blame line might lose.
+REFUSAL = "Not yet."
+DEFENDANT = "Yesterday-me set you, promised bed by ten, all optimistic."
+DENIAL = "I don't know that man."
 
 
 def build_line():
     """Join the three beats into the single entry line."""
-    return "%s — %s, and %s" % (DEMAND, TRADE, STAKE)
+    return "%s %s %s" % (REFUSAL, DEFENDANT, DENIAL)
 
 
 def resolve_output_path():
@@ -51,13 +55,19 @@ def check_gate(line):
     line.encode("utf-8")  # raises if not encodable
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
-    # Guard the beats the judge reads: the demand must open the line
-    # and the shared-blame payoff must land last, so a later tweak
-    # cannot quietly flatten the bargain into a generic complaint.
-    if not line.startswith("Nine more minutes — "):
-        raise ValueError("entry must open with the snooze demand")
-    if not line.endswith("hate us both."):
-        raise ValueError("entry must land on the hate-us-both payoff")
+    # Guard the beats the judge reads: the refusal must open the line,
+    # the clock must be addressed ("set you"), the one concrete lie
+    # (bed by ten) must stay, and the denial must land last, so a
+    # later tweak cannot flatten the blame into a generic complaint
+    # or drift back to v1's saturated snooze-math shape.
+    if not line.startswith("Not yet. Yesterday-me set you, "):
+        raise ValueError("entry must open with refusal and defendant")
+    if "promised bed by ten" not in line:
+        raise ValueError("entry must keep the bed-by-ten lie")
+    if not line.endswith("I don't know that man."):
+        raise ValueError("entry must land on the denial payoff")
+    if "minutes" in line or "tomorrow" in line:
+        raise ValueError("v2 must not drift back to v1 snooze math")
 
 
 def main():
